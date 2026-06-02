@@ -32,7 +32,6 @@ export default function Booking() {
       if (client) {
         setClientName(client.name)
         setClientPhone(client.phone)
-        setCreatedClient(client)
       }
     }
   }, [currentClientId, clients])
@@ -50,8 +49,13 @@ export default function Booking() {
   const isBarberWorking = (date: Date) => {
     if (!selectedBarber) return false
     const dayName = weekDays[date.getDay()]
-    const scheduleKey = dayName.toLowerCase() as keyof typeof selectedBarber.schedule
-    return selectedBarber.schedule[scheduleKey].enabled
+    let scheduleKey: string
+    if (dayName === 'Sáb') {
+      scheduleKey = 'sab'
+    } else {
+      scheduleKey = dayName.toLowerCase()
+    }
+    return selectedBarber.schedule[scheduleKey]?.enabled ?? false
   }
 
   const isTimeSlotAvailable = (time: string) => {
@@ -77,7 +81,7 @@ export default function Booking() {
     const coupon = coupons.find(c => 
       c.code.toUpperCase() === couponCode.toUpperCase() && 
       c.active && 
-      new Date(c.expires_at) > new Date() && 
+      new Date(c.valid_until) > new Date() && 
       c.used_count < c.max_uses
     )
     if (!coupon) {
@@ -164,7 +168,7 @@ export default function Booking() {
       dispatch({ type: 'UPDATE_COUPON', payload: { ...appliedCoupon, used_count: appliedCoupon.used_count + 1 } })
     }
 
-    let referralId = null
+    let referralId: string | undefined = undefined
     if (referralCode) {
       const referrer = clients.find(c => c.referral_code === referralCode)
       if (referrer) {

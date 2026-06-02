@@ -4,7 +4,7 @@ import { ArrowLeft, Calendar, Scissors, Star } from 'lucide-react'
 import { useAppContext } from '../../App'
 
 export default function ClientHistory() {
-  const { appointments, currentClientId, barbers, reviews, dispatch } = useAppContext()
+  const { appointments, currentClientId, reviews, dispatch } = useAppContext()
   const [selectedAppointment, setSelectedAppointment] = useState<string | null>(null)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
@@ -66,7 +66,6 @@ export default function ClientHistory() {
         ) : (
           clientAppointments.map((appointment) => {
             const review = getReview(appointment.id)
-            const barber = barbers.find(b => b.id === appointment.barber_id)
 
             return (
               <div

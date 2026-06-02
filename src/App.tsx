@@ -187,8 +187,8 @@ const initialServices: Service[] = [
 ]
 
 const initialBarbers: Barber[] = [
-  { id: '1', name: 'João Silva', photo_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop', specialty: 'Cortes Modernos', phone: '11912345678', active: true, working_days: [1,2,3,4,5], start_hour: '08:00', end_hour: '19:00', schedule: { dom: { enabled: false }, seg: { enabled: true }, ter: { enabled: true }, qua: { enabled: true }, qui: { enabled: true }, sex: { enabled: true }, sáb: { enabled: false } } },
-  { id: '2', name: 'Pedro Costa', photo_url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop', specialty: 'Barba Premium', phone: '11987654321', active: true, working_days: [0,2,4,5,6], start_hour: '09:00', end_hour: '20:00', schedule: { dom: { enabled: true }, seg: { enabled: false }, ter: { enabled: true }, qua: { enabled: false }, qui: { enabled: true }, sex: { enabled: true }, sáb: { enabled: true } } },
+  { id: '1', name: 'João Silva', photo_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop', specialty: 'Cortes Modernos', phone: '11912345678', active: true, working_days: [1,2,3,4,5], start_hour: '08:00', end_hour: '19:00', schedule: { dom: { enabled: false }, seg: { enabled: true }, ter: { enabled: true }, qua: { enabled: true }, qui: { enabled: true }, sex: { enabled: true }, sab: { enabled: false } } },
+  { id: '2', name: 'Pedro Costa', photo_url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop', specialty: 'Barba Premium', phone: '11987654321', active: true, working_days: [0,2,4,5,6], start_hour: '09:00', end_hour: '20:00', schedule: { dom: { enabled: true }, seg: { enabled: false }, ter: { enabled: true }, qua: { enabled: false }, qui: { enabled: true }, sex: { enabled: true }, sab: { enabled: true } } },
 ]
 
 const initialAppointments: Appointment[] = []

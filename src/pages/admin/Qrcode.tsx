@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Download, Share2 } from 'lucide-react'
 import AdminNav from '../../components/AdminNav'
+import { QRCodeSVG } from 'qrcode.react'
 
 export default function AdminQrcode() {
   const [customUrl, setCustomUrl] = useState(window.location.origin + '/booking')
@@ -37,19 +38,7 @@ export default function AdminQrcode() {
         <div className="bg-[#111111] border border-[#262626] rounded-2xl p-6 space-y-6">
           <div className="flex flex-col items-center">
             <div className="bg-white p-4 rounded-xl mb-4">
-              {/* We'll use a simple QR code SVG for now or qrcode.react */}
-              {(() => {
-                try {
-                  const QRCodeSVG = require('qrcode.react').QRCodeSVG
-                  return <QRCodeSVG id="qr-code-svg" value={customUrl} size={256} level="H" />
-                } catch (e) {
-                  return (
-                    <div className="w-64 h-64 flex items-center justify-center bg-gray-100 text-gray-400">
-                      Instale qrcode.react para ver o QR Code
-                    </div>
-                  )
-                }
-              })()}
+              <QRCodeSVG id="qr-code-svg" value={customUrl} size={256} level="H" />
             </div>
             <p className="text-sm text-gray-400 text-center">Escaneie para agendar</p>
           </div>

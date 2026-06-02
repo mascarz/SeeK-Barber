@@ -8,7 +8,25 @@ export default function AdminBarbers() {
   const { barbers, dispatch } = useAppContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingBarber, setEditingBarber] = useState<Barber | null>(null)
-  const [form, setForm] = useState({ name: '', photo_url: '', specialty: '', phone: '', active: true, working_days: [1, 2, 3, 4, 5], start_hour: '08:00', end_hour: '19:00' })
+  const [form, setForm] = useState({ 
+    name: '', 
+    photo_url: '', 
+    specialty: '', 
+    phone: '', 
+    active: true, 
+    working_days: [1, 2, 3, 4, 5], 
+    start_hour: '08:00', 
+    end_hour: '19:00',
+    schedule: {
+      dom: { enabled: false },
+      seg: { enabled: true },
+      ter: { enabled: true },
+      qua: { enabled: true },
+      qui: { enabled: true },
+      sex: { enabled: true },
+      sab: { enabled: false }
+    }
+  })
 
   const weekDays = [
     { value: 0, label: 'Dom' },
@@ -33,12 +51,38 @@ export default function AdminBarbers() {
     }
     setIsModalOpen(false)
     setEditingBarber(null)
-    setForm({ name: '', photo_url: '', specialty: '', phone: '', active: true, working_days: [1, 2, 3, 4, 5], start_hour: '08:00', end_hour: '19:00' })
+    setForm({ 
+      name: '', 
+      photo_url: '', 
+      specialty: '', 
+      phone: '', 
+      active: true, 
+      working_days: [1, 2, 3, 4, 5], 
+      start_hour: '08:00', 
+      end_hour: '19:00',
+      schedule: {
+        dom: { enabled: false },
+        seg: { enabled: true },
+        ter: { enabled: true },
+        qua: { enabled: true },
+        qui: { enabled: true },
+        sex: { enabled: true },
+        sab: { enabled: false }
+      }
+    })
   }
 
   const handleEdit = (barber: Barber) => {
     setEditingBarber(barber)
-    setForm({ ...barber })
+    setForm({ ...barber, schedule: barber.schedule || {
+      dom: { enabled: false },
+      seg: { enabled: true },
+      ter: { enabled: true },
+      qua: { enabled: true },
+      qui: { enabled: true },
+      sex: { enabled: true },
+      sab: { enabled: false }
+    }})
     setIsModalOpen(true)
   }
 

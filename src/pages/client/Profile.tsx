@@ -107,7 +107,7 @@ export default function ClientProfile() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-4 gap-3">
-          {stats.map((stat, index) => {
+          {stats.map((stat, _index) => {
             const Icon = stat.icon
             return (
               <div key={stat.label} className="glass border border-border-secondary rounded-2xl p-3 text-center shadow-card hover:shadow-card-hover transition-all">
