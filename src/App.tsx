@@ -264,6 +264,32 @@ type Action =
   | { type: 'DELETE_WAITLIST_ENTRY'; payload: string }
   | { type: 'RESET' }
 
+// Função auxiliar para garantir estrutura do barbeiro
+const ensureBarberStructure = (barber: any): Barber => {
+  const defaultSchedule = {
+    dom: { enabled: false },
+    seg: { enabled: true },
+    ter: { enabled: true },
+    qua: { enabled: true },
+    qui: { enabled: true },
+    sex: { enabled: true },
+    sab: { enabled: false }
+  }
+  
+  return {
+    id: barber.id,
+    name: barber.name,
+    photo_url: barber.photo_url || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
+    specialty: barber.specialty || '',
+    phone: barber.phone || '',
+    active: barber.active !== false,
+    working_days: barber.working_days || [1, 2, 3, 4, 5],
+    start_hour: barber.start_hour || '09:00',
+    end_hour: barber.end_hour || '19:00',
+    schedule: barber.schedule || defaultSchedule
+  }
+}
+
 function appReducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case 'RESET':
@@ -271,7 +297,9 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'SET_SERVICES':
       return { ...state, services: action.payload }
     case 'SET_BARBERS':
-      return { ...state, barbers: action.payload }
+      // Garante que todos os barbeiros tenham estrutura correta
+      const safeBarbers = action.payload.map(ensureBarberStructure)
+      return { ...state, barbers: safeBarbers }
     case 'SET_APPOINTMENTS':
       return { ...state, appointments: action.payload }
     case 'SET_SETTINGS':
@@ -301,9 +329,9 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'DELETE_SERVICE':
       return { ...state, services: state.services.filter(s => s.id !== action.payload) }
     case 'ADD_BARBER':
-      return { ...state, barbers: [...state.barbers, action.payload] }
+      return { ...state, barbers: [...state.barbers, ensureBarberStructure(action.payload)] }
     case 'UPDATE_BARBER':
-      return { ...state, barbers: state.barbers.map(b => b.id === action.payload.id ? action.payload : b) }
+      return { ...state, barbers: state.barbers.map(b => b.id === action.payload.id ? ensureBarberStructure(action.payload) : b) }
     case 'DELETE_BARBER':
       return { ...state, barbers: state.barbers.filter(b => b.id !== action.payload) }
     case 'ADD_APPOINTMENT':

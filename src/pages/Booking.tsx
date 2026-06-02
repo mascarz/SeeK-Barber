@@ -49,7 +49,7 @@ export default function Booking() {
   const isBarberWorking = (date: Date) => {
     if (!selectedBarber) return false
     const dayName = weekDays[date.getDay()]
-    let scheduleKey: keyof typeof selectedBarber.schedule
+    let scheduleKey: string
     if (dayName === 'Dom') {
       scheduleKey = 'dom'
     } else if (dayName === 'Seg') {
@@ -65,7 +65,19 @@ export default function Booking() {
     } else {
       scheduleKey = 'sab'
     }
-    return selectedBarber.schedule[scheduleKey]?.enabled ?? false
+    
+    // Garante que o schedule existe e tem estrutura correta
+    if (!selectedBarber.schedule) {
+      return selectedBarber.working_days?.includes(date.getDay()) ?? true
+    }
+    
+    const scheduleDay = selectedBarber.schedule[scheduleKey as keyof typeof selectedBarber.schedule]
+    if (scheduleDay && typeof scheduleDay.enabled === 'boolean') {
+      return scheduleDay.enabled
+    }
+    
+    // Fallback para working_days se o schedule não existir
+    return selectedBarber.working_days?.includes(date.getDay()) ?? true
   }
 
   const isTimeSlotAvailable = (time: string) => {
@@ -348,9 +360,12 @@ export default function Booking() {
                   }`}
                 >
                   <img
-                    src={barber.photo_url}
+                    src={barber.photo_url || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop'}
                     alt={barber.name}
                     className="w-28 h-28 rounded-3xl mx-auto mb-5 object-cover shadow-card"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop'
+                    }}
                   />
                   <h3 className="text-xl font-bold mb-2">{barber.name}</h3>
                   <p className="text-muted-foreground">{barber.specialty}</p>
