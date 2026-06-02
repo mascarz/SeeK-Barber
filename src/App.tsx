@@ -206,7 +206,7 @@ const initialGallery: GalleryPhoto[] = [
   { id: '3', image_url: '/corte-de-cabelo-masculino-low-fade.jpg', caption: 'Degradê impecável', category: 'degradê', featured: false, active: true },
 ]
 
-const initialState: AppState = {
+export const initialState: AppState = {
   services: initialServices,
   barbers: initialBarbers,
   appointments: initialAppointments,
@@ -262,9 +262,12 @@ type Action =
   | { type: 'ADD_WAITLIST_ENTRY'; payload: WaitlistEntry }
   | { type: 'UPDATE_WAITLIST_ENTRY'; payload: WaitlistEntry }
   | { type: 'DELETE_WAITLIST_ENTRY'; payload: string }
+  | { type: 'RESET' }
 
 function appReducer(state: AppState, action: Action): AppState {
   switch (action.type) {
+    case 'RESET':
+      return { ...initialState }
     case 'SET_SERVICES':
       return { ...state, services: action.payload }
     case 'SET_BARBERS':
