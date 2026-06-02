@@ -49,11 +49,21 @@ export default function Booking() {
   const isBarberWorking = (date: Date) => {
     if (!selectedBarber) return false
     const dayName = weekDays[date.getDay()]
-    let scheduleKey: string
-    if (dayName === 'Sáb') {
-      scheduleKey = 'sab'
+    let scheduleKey: keyof typeof selectedBarber.schedule
+    if (dayName === 'Dom') {
+      scheduleKey = 'dom'
+    } else if (dayName === 'Seg') {
+      scheduleKey = 'seg'
+    } else if (dayName === 'Ter') {
+      scheduleKey = 'ter'
+    } else if (dayName === 'Qua') {
+      scheduleKey = 'qua'
+    } else if (dayName === 'Qui') {
+      scheduleKey = 'qui'
+    } else if (dayName === 'Sex') {
+      scheduleKey = 'sex'
     } else {
-      scheduleKey = dayName.toLowerCase()
+      scheduleKey = 'sab'
     }
     return selectedBarber.schedule[scheduleKey]?.enabled ?? false
   }
@@ -192,6 +202,7 @@ export default function Booking() {
       price: finalPrice,
       original_price: selectedService!.price,
       discount: discountAmount,
+      duration_minutes: selectedService!.duration_minutes,
       coupon_id: appliedCoupon?.id,
       referral_id: referralId,
       notes,

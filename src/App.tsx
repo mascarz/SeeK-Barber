@@ -39,7 +39,13 @@ export interface Barber {
   start_hour: string
   end_hour: string
   schedule: {
-    [key: string]: { enabled: boolean }
+    dom: { enabled: boolean }
+    seg: { enabled: boolean }
+    ter: { enabled: boolean }
+    qua: { enabled: boolean }
+    qui: { enabled: boolean }
+    sex: { enabled: boolean }
+    sab: { enabled: boolean }
   }
 }
 
@@ -135,6 +141,7 @@ export interface Appointment {
   referral_id?: string
   reference_photo?: string
   barber_notes?: string
+  created_at: string
 }
 
 export interface ShopSettings {
